@@ -189,6 +189,16 @@ def distributed_result(session_id: str):
     try:
         with httpx.Client(timeout=8.0) as client:
             for participant in (1, 2, 3):
+                if participant == NODE_ID:
+                    local_state = _session(session_id)
+                    with _lock:
+                        if set(local_state["shares"]) != {1, 2, 3}:
+                            raise ValueError("Local participant is still waiting for shares.")
+                        local_aggregate = aggregate_received_shares(
+                            [local_state["shares"][sender] for sender in (1, 2, 3)]
+                        )
+                    shares.append(local_aggregate)
+                    continue
                 url = (PEERS[str(participant)].rstrip("/") +
                        f"/v1/participant/aggregate-share/{session_id}")
                 response = client.get(url)
