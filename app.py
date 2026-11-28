@@ -215,6 +215,28 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+st.warning(
+    "Centralized classroom mode: this form collects all three salaries in one "
+    "Streamlit process. Use the separate three-node participant workflow in "
+    "docs/distributed_setup.md to demonstrate independent salary submissions. "
+    "Do not enter real confidential salary data here."
+)
+
+with st.expander("How to demonstrate three independent founders"):
+    st.markdown(
+        """
+        The distributed workflow runs three separate FastAPI participant nodes.
+        Each founder submits a salary only to their own node. The node creates
+        Shamir shares locally and sends encrypted shares to the other nodes.
+        The coordinator reconstructs the combined sum from aggregate shares.
+
+        Follow the **docs/distributed_setup.md** guide in the GitHub repository.
+        The participant workflow uses manually provisioned pairwise keys and is
+        a coursework demonstration, not a production security service.
+        """
+    )
+
+
 # Small project facts
 fact1, fact2, fact3 = st.columns(3)
 with fact1:
