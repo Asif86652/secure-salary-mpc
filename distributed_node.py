@@ -13,14 +13,14 @@ import time
 from typing import Any
 
 import httpx
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException\nfrom fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, StrictInt
 from Crypto.Cipher import AES
 from Crypto.Random import get_random_bytes
 
 from mpc import PRIME, PARTICIPANTS, split_secret, aggregate_received_shares, reconstruct_secret
 
-app = FastAPI(title="Distributed MPC Participant Node", version="1.0.0")
+app = FastAPI(title="Distributed MPC Participant Node", version="1.0.0")\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=["*"],  # Public coursework frontend; restrict this for real deployments.\n    allow_methods=["GET", "POST"],\n    allow_headers=["Content-Type"],\n)
 NODE_ID = int(os.getenv("MPC_PARTICIPANT_ID", "0"))
 PEERS = json.loads(os.getenv("MPC_PEER_URLS", "{}"))
 SESSION_TTL_SECONDS = int(os.getenv("MPC_SESSION_TTL_SECONDS", "1800"))
